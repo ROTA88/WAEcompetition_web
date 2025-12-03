@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload IGC - WAEcompetition</title>
+</head>
+<body>
+    <h1>Enviar arquivo IGC</h1>
+
+    <form id="uploadForm">
+        <input type="file" id="fileInput" accept=".igc" required><br><br>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <pre id="resultado"></pre>
+
+    <script>
+        document.getElementById("uploadForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const file = document.getElementById("fileInput").files[0];
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const resposta = await fetch("http://127.0.0.1:8000/upload-igc", {
+                method: "POST",
+                body: formData
+            });
+
+            const dados = await resposta.json();
+            document.getElementById("resultado").textContent = JSON.stringify(dados, null, 2);
+        });
+    </script>
+</body>
+</html>
